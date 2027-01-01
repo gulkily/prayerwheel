@@ -2,7 +2,7 @@
 
 Debug mode: disabled
 
-Status: Step 4 built 2027-01-01 UTC on `feat/prayer_wheel_toy`; PR open; not merged; Ilya's own check (1c) pending. Step 3 approved 2026-12-31, commit `d703920`.
+Status: Step 4 built 2027-01-01 UTC on `feat/prayer_wheel_toy`; PR [#2](https://github.com/gulkily/prayerwheel/pull/2) open; not merged; Ilya's own check (1c) pending. Step 3 approved 2026-12-31, commit `d703920`.
 
 Storage changes: none.
 

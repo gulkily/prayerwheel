@@ -32,7 +32,7 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
   - [x] Step 2 approved, 2026-12-31
   - [x] Step 3 approved (five stages), 2026-12-31
   - [x] Step 4 built (five stages), 2027-01-01 UTC. [Summary](./prayer_wheel_toy/prayer_wheel_toy_step4_implementation_summary.md)
-  - Status: built 2027-01-01 · PR open · merged: no · deployed: no · checked by Ilya: no · accepted: no
+  - Status: built 2027-01-01 · PR [#2](https://github.com/gulkily/prayerwheel/pull/2) · merged: no · deployed: no · checked by Ilya: no · accepted: no
   - [ ] **1a. Install on zenmemes.com** (Ilya, on the server): `./v3 toys add https://github.com/gulkily/prayerwheel`
   - [ ] **1b. Start its thread** (operator, on the Toys page), tag `#toy-prayer-wheel`
   - [ ] **1c. Check on Ilya's iPhone and in Firefox** (checked here in Chrome, Firefox and WebKit on Linux; that is not Safari on an iPhone)
