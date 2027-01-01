@@ -4,7 +4,7 @@ Debug mode: disabled
 
 Cycle: `prayerwheel/prayer_wheel_toy` · Mode: staged
 
-Status: Step 1 written 2026-12-31; revised 2026-12-31; awaiting approval. Kept in the conversation until now at Ilya's word ("don't submit step 1 yet").
+Status: Step 1 written 2026-12-31; revised 2026-12-31; approved 2026-12-31 ("approved step 1"); Option A, with the assumed answers to open questions 1 and 2
 
 **Cycle estimate: 0.25** (Option A)
 

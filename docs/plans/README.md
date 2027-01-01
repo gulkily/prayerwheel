@@ -8,6 +8,6 @@ One entry per Railspike cycle, newest first. Epic checklists are listed apart.
 
 ## Cycles
 
-- [`prayer_wheel_toy`](./prayer_wheel_toy/prayer_wheel_toy_step1_solution_assessment.md) (staged): Step 1 written 2026-12-31, awaiting approval.
+- [`prayer_wheel_toy`](./prayer_wheel_toy/prayer_wheel_toy_step1_solution_assessment.md) (staged): Step 1 approved 2026-12-31 (Option A).
 - `prayer_wheel_traditional_spin` (staged, done): [Step 1](./prayer_wheel_traditional_spin_step1_solution_assessment.md) to [Step 4](./prayer_wheel_traditional_spin_step4_implementation_summary.md).
 - `prayer_wheel_mvp` (staged, done): [Step 1](./prayer_wheel_mvp_step1_solution_assessment.md) to [Step 4](./prayer_wheel_mvp_step4_implementation_summary.md).
