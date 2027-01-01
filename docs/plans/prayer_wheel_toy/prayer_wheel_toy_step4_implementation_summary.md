@@ -33,3 +33,20 @@ Planning history checked before Stage 1: Step 1 approved in `d12d118`, Step 2 in
   - The test script lives outside the repo; it is not part of this change.
 
 *— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
+
+## Stage 2 - Build the static page
+
+- Changes:
+  - `pw`: `./pw build` runs `public/index.php` and writes `public/toy.html`. `./pw build --check` builds to a temporary file, compares bytes, and exits 1 with "public/toy.html is out of date. Run ./pw build." The usage line names all three commands.
+  - `public/toy.html`: new, built, committed.
+  - `README.md`: a "Build the static page" section, and the spin paragraph now says where the worker comes from.
+  - Storage: none.
+- Verification:
+  - Passed: `./pw build`, then `./pw build --check` exits 0.
+  - Passed: one line added to `app/prayers.txt`, `--check` exits 1; rebuild, exits 0; file restored, exits 1; rebuild, exits 0.
+  - Passed: `./pw` and `./pw build --x` print the usage line and exit 64.
+  - Passed: `./pw start` serves the wheel; `/toy.html` answers 200; the page served at `/` equals `public/toy.html` byte for byte.
+  - Not checked: a second PHP version. The build ran on the one PHP in this workspace.
+- Notes: the built page has no date or random part, so the byte check is stable on one machine.
+
+*— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
