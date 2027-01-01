@@ -2,7 +2,7 @@
 
 Debug mode: disabled
 
-Status: Step 4 in progress on `feat/prayer_wheel_toy`. Step 3 approved 2026-12-31, commit `d703920`.
+Status: Step 4 built 2027-01-01 UTC on `feat/prayer_wheel_toy`; PR open; not merged; Ilya's own check (1c) pending. Step 3 approved 2026-12-31, commit `d703920`.
 
 Storage changes: none.
 
@@ -87,5 +87,35 @@ Planning history checked before Stage 1: Step 1 approved in `d12d118`, Step 2 in
   - Pending: Ilya's iPhone and his own Firefox (checklist 1c). Playwright's WebKit on Linux is not Safari on an iPhone.
 - Notes:
   - **Found, not caused by this cycle, not fixed.** In WebKit the drum sometimes draws as a narrow lit band between two dark sides, while it turns and sometimes at rest. The code before this cycle (`05c9b5c`) draws the same way in the same WebKit. Chrome and Firefox draw the drum fully. Step 2 put the wheel's look out of scope, so this is logged in the epic checklist as a follow-up to look at on the iPhone.
+
+*— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
+
+## Stage 5 - Hand over
+
+- Changes:
+  - This summary finished. The epic checklist and the plans index updated.
+  - PR opened from `feat/prayer_wheel_toy`.
+  - Storage: none.
+- Verification:
+  - Passed: `./pw build --check`, `node --check public/assets/app.js`, `git diff --check main...HEAD`.
+  - Passed: the diff against `main` holds only `LICENSE`, `README.md`, `pack.txt`, `pw`, `public/index.php`, `public/toy.html`, `public/icon.png`, `public/assets/app.js`, `public/assets/styles.css`, the deleted `public/assets/prayer-cycle-worker.js`, and files under `docs/plans/`.
+  - Inapplicable: a test suite. This repo has none.
+- Notes: what is open is listed under "Open at handover".
+
+## Open at handover
+
+1. **Pending, Ilya (1c):** open `/toys/prayer-wheel/` on the iPhone and in Firefox after 1a, tap the wheel, and see the count rise and stop with a prayer. Nothing here replaces that check.
+2. **Pending, Ilya (1a, 1b):** `./v3 toys add https://github.com/gulkily/prayerwheel` on the server, then "Start its thread" on the Toys page.
+3. **Not checked:** how smooth the spin looks when the count runs in the page. No browser here needed that path.
+4. **Not from gnu.org:** `LICENSE` (see Stage 3).
+5. **Found, out of scope:** the drum's narrow lit band in WebKit (see Stage 4).
+6. **Blocked:** the write button's look over the wheel, for want of a thread on the test site.
+
+## Contract check
+
+- Normal entry and end to end: passed in a local v3 in three engines (Stage 4).
+- Offline: passed through v3's own check (Stage 4).
+- Recovery: passed with the worker made to fail or stay silent (Stage 1).
+- External verification and release: pending (items 1 and 2 above).
 
 *— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
