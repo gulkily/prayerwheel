@@ -73,3 +73,19 @@ Planning history checked before Stage 1: Step 1 approved in `d12d118`, Step 2 in
   - **The licence text did not come from gnu.org.** This workspace cannot reach gnu.org. `LICENSE` is the copy in mastodon/mastodon on GitHub (661 lines, sha256 `57c8ff33…99d6`). Its words equal SPDX's `AGPL-3.0-or-later.txt`, apart from layout. It was not compared byte for byte with gnu.org. It is the 2007 text with `http://fsf.org/`; gnu.org's current copy may differ in link spelling. Ilya can replace the file with his own copy.
 
 *— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
+
+## Stage 4 - The wheel in a real v3
+
+- Changes: none in the repo.
+- Verification (gulkily/v3 at `bca482a`, run locally with `FORUM_TOY_PACKS` set to this repo, `FORUM_TOYS_ENABLED` on):
+  - Passed: v3's own check, `TOY_PACKS=<this repo> node tests/browser/toys.mjs`, in Chrome, Firefox and WebKit: "all passed" in each. It includes "every toy listed plays at desktop and phone width" and, for a browser tab and for the installed app, "with the server gone, the marks hold and every toy plays".
+  - Passed: the ordinary path, driven through the pages, in Chrome, Firefox and WebKit at 375x550 and 1280x800 (six runs). The nav has Toys. The Toys page lists "Prayer Wheel / Turn the wheel. Prayers pass through memory. / AGPL-3.0-or-later". Open leads to `/toys/prayer-wheel/`. The frame has `sandbox="allow-scripts"` and fills the window. A tap on the wheel gives a rising count (about 50 to 56 million after 1.5 s). A second tap keeps it turning. It rests with a prayer and a count. The back button returns to Toys.
+  - Passed: in all six runs the worker started inside v3's frame and sent messages (about 300 in 1.5 s). The in-page count was not needed.
+  - Passed: at 375x550 the cap is at left 80, top 114; the back button covers 8 to 70 by 8 to 52. The count line ends at 514 of 550.
+  - Passed: no page errors from the toy. WebKit reported v3's own `service_worker.js` access-control line once; v3's check lists that line as not a toy's fault.
+  - Blocked: the button for writing about the toy was not on the page, because the test site has no thread tagged `#toy-prayer-wheel`. Its place (under the back button, inside 80 by 110 px) is clear by the measurements above.
+  - Pending: Ilya's iPhone and his own Firefox (checklist 1c). Playwright's WebKit on Linux is not Safari on an iPhone.
+- Notes:
+  - **Found, not caused by this cycle, not fixed.** In WebKit the drum sometimes draws as a narrow lit band between two dark sides, while it turns and sometimes at rest. The code before this cycle (`05c9b5c`) draws the same way in the same WebKit. Chrome and Firefox draw the drum fully. Step 2 put the wheel's look out of scope, so this is logged in the epic checklist as a follow-up to look at on the iPhone.
+
+*— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
