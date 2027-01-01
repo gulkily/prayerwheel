@@ -4,7 +4,7 @@ Coordination record for one outcome: the Prayer Wheel is a toy on a v3 site, and
 
 ## Resume here
 
-Next: item 1 `prayer_wheel_toy` (staged), Step 4 built; waiting on Ilya to review and merge the PR from `feat/prayer_wheel_toy`, then 1a, 1b and 1c. Open beside it: the name of the Toys feature (open question 6), which may decide when 1a happens. Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2026-12-31.
+Next: item 2 `toy_data` (staged, in gulkily/v3), Step 1 written 2027-01-01; waiting on `Approved Step 1` ([Step 1](https://github.com/gulkily/v3/blob/main/docs/plans/toy_data/toy_data_step1_solution_assessment.md), Option B recommended). Item 1 is merged and installed; still open under it: 1b (start its thread), 1c (Ilya's iPhone and Firefox check) and 1d. Open beside it: the name of the Toys feature (open question 6), and gulkily/v3 PR #810 (plainer Toys page rows). Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2027-01-01.
 
 ## Reuse inventory
 
@@ -32,16 +32,21 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
   - [x] Step 2 approved, 2026-12-31
   - [x] Step 3 approved (five stages), 2026-12-31
   - [x] Step 4 built (five stages), 2027-01-01 UTC. [Summary](./prayer_wheel_toy/prayer_wheel_toy_step4_implementation_summary.md)
-  - Status: built 2027-01-01 · PR [#2](https://github.com/gulkily/prayerwheel/pull/2) · merged: no · deployed: no · checked by Ilya: no · accepted: no
-  - [ ] **1a. Install on zenmemes.com** (Ilya, on the server): `./v3 toys add https://github.com/gulkily/prayerwheel`
+  - Status: built 2027-01-01 · PR [#2](https://github.com/gulkily/prayerwheel/pull/2) · merged 2027-01-01 · installed: yes (1a) · checked by Ilya on iPhone and Firefox: no · accepted: no
+  - [x] **1a. Install** (Ilya): `./v3 toys add https://github.com/gulkily/prayerwheel`. Done by 2027-01-01: his screenshot of the Toys page shows the Prayer Wheel row above the Model Train Set. Which site was not said.
   - [ ] **1b. Start its thread** (operator, on the Toys page), tag `#toy-prayer-wheel`
   - [ ] **1c. Check on Ilya's iPhone and in Firefox** (checked here in Chrome, Firefox and WebKit on Linux; that is not Safari on an iPhone)
   - [ ] **1d. `wheel_webkit_drum`** (follow-up, not planned) — in WebKit the drum sometimes draws as a narrow lit band between dark sides. The code before this cycle does the same. Look at it on the iPhone during 1c.
 - MVP line: items 0–1.
 - [ ] **2. `toy_data`** (staged; in gulkily/v3; estimate 0.50, a first read) — a toy asks the site for public content and gets a read-only answer. Own feature flag. Its Step 1 decides what a toy may ask for and which posts count as prayers. No plans yet.
-  - Status: not started
+  - [x] Step 1 written, 2027-01-01 (Option B recommended: a toy reads the replies of one thread the operator chooses); awaiting approval. Estimate now 0.45.
+  - Status: not built
 - [ ] **3. `prayer_wheel_site_prayers`** (one-shot; estimate 0.15) — the wheel asks the site for prayers and uses the text file when there is no answer. Needs item 2 deployed.
   - Status: not started
+
+## Done beside the items
+
+- gulkily/v3 one-shot `toy_row_plain` (PR #810, open): plainer rows on the Toys page, no licence line. Ilya, 2027-01-01: "it's ok, i choose which toys for now."
 
 ## Decisions so far
 
