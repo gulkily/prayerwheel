@@ -31,6 +31,12 @@ button { font: inherit; }
 
 .wheel-section { display: grid; justify-items: center; gap: .25rem; }
 
+/* Inside a site's frame (a v3 toy), the site's buttons cover the top left 80 by 110 px. */
+@media (max-width: 41rem) {
+  .in-frame .page-shell { padding-top: 5.2rem; }
+  .in-frame .prayer-wheel { font-size: min(3vh, 5.8vw); font-size: min(3dvh, 5.8vw); }
+}
+
 /* ---------- Halo: the spotlight behind the wheel ---------- */
 
 .wheel-halo {

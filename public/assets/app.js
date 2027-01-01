@@ -377,6 +377,8 @@
     resetStopTimer();
   };
 
+  // Framed pages (a v3 toy) leave the top left corner to the site's buttons; see styles.css.
+  document.documentElement.classList.toggle('in-frame', window.self !== window.top);
   showPrayer(catalog[0]);
   reservePrayerSpace();
   window.addEventListener('resize', reservePrayerSpace);

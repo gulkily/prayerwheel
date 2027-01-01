@@ -33,3 +33,17 @@ Each spin sends the catalog to a browser Web Worker, started from the page's own
 The initial wording is the original project prayer in `PRAYER.md`. Community-submitted prayers, storage, and moderation are intentionally outside this MVP.
 
 If the launcher reports that PHP is unavailable, install PHP CLI and run `./pw start` again. If a cycle is interrupted, use the wheel’s retryable ready state to begin a new in-memory cycle.
+
+## As a toy on a v3 site
+
+This repository is also a [v3](https://github.com/gulkily/v3) toy pack (`pack.txt`). On the server of a v3 site, run:
+
+```sh
+./v3 toys add https://github.com/gulkily/prayerwheel
+```
+
+The wheel then shows on the site's Toys page and works offline. Inside a site's frame the wheel sits lower on narrow screens, because the site's buttons cover the top left corner.
+
+## Licence
+
+GNU Affero General Public License, version 3 or later. See `LICENSE`.

@@ -50,3 +50,26 @@ Planning history checked before Stage 1: Step 1 approved in `d12d118`, Step 2 in
 - Notes: the built page has no date or random part, so the byte check is stable on one machine.
 
 *— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
+
+## Stage 3 - The repo is a toy pack
+
+- Changes:
+  - `pack.txt`: schema line, one `Toy:` line (`prayer-wheel`, entry `public/toy.html`, icon `public/icon.png`) and one `License:` line (`AGPL-3.0-or-later`, `LICENSE`).
+  - `LICENSE`: the GNU Affero General Public License, version 3.
+  - `public/icon.png`: 256 by 256 px, the wheel emblem from the page in gold on the page's green.
+  - `public/assets/styles.css`: one media rule for screens up to 41rem wide. In a frame, the page starts 5.2rem lower and the wheel is sized from 3dvh, not 3.4dvh.
+  - `public/assets/app.js`: one line sets the class `in-frame` on the page when it runs inside a frame.
+  - `README.md`: a toy section and a licence section.
+  - Storage: none.
+- Verification:
+  - Passed: `./v3 toys check` on this repo from gulkily/v3 at `bca482a`: `Status: ok`, one toy, size 35 KB, no other sites listed, exit 0.
+  - Passed: the page in a full-window frame in Chrome at 320x550, 360x640, 375x550, 375x667, 390x844, 414x896, 600x900, 655x900, 656x900, 768x1024 and 1280x800. The cap is at or below 114 px from the top wherever it is left of 80 px. The count line ends inside the window at every size.
+  - Passed: screenshots with the 80 by 110 px corner marked at 375x550, 375x667 and 600x900: nothing of the wheel inside it. The stand-alone site at 375x550 looks as before.
+  - Passed: `./pw build --check`.
+  - Not checked: the corner in Firefox and WebKit. Stage 4 covers them through v3.
+- Notes:
+  - **Change from the plan.** Step 3 named one style rule. The rule alone would also move the wheel on the stand-alone site, which has no buttons in that corner. So the rule applies only in a frame, and `app.js` gained the one line that tells the page it is framed.
+  - **Change from the plan.** Moving the wheel down pushed the count off a 550 px tall screen. The wheel is therefore a little smaller in a narrow frame (3dvh), and the count stays on screen.
+  - **The licence text did not come from gnu.org.** This workspace cannot reach gnu.org. `LICENSE` is the copy in mastodon/mastodon on GitHub (661 lines, sha256 `57c8ff33…99d6`). Its words equal SPDX's `AGPL-3.0-or-later.txt`, apart from layout. It was not compared byte for byte with gnu.org. It is the 2007 text with `http://fsf.org/`; gnu.org's current copy may differ in link spelling. Ilya can replace the file with his own copy.
+
+*— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*
