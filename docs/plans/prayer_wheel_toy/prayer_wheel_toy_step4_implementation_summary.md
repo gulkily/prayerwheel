@@ -1,0 +1,35 @@
+> **Feature plan:** [Step 1](./prayer_wheel_toy_step1_solution_assessment.md) · [Step 2](./prayer_wheel_toy_step2_feature_description.md) · [Step 3](./prayer_wheel_toy_step3_development_plan.md) · [Step 4](./prayer_wheel_toy_step4_implementation_summary.md)
+
+Debug mode: disabled
+
+Status: Step 4 in progress on `feat/prayer_wheel_toy`. Step 3 approved 2026-12-31, commit `d703920`.
+
+Storage changes: none.
+
+Epic: item 1 of the [prayer wheel in v3 checklist](../prayer_wheel_in_v3_checklist.md)
+
+**Cycle estimate: 0.25**
+
+# Step 4: Implementation Summary: the prayer wheel as a v3 toy
+
+Planning history checked before Stage 1: Step 1 approved in `d12d118`, Step 2 in `c040369`, Step 3 in `d703920`, all on `main`. Step 1 was first committed after its approval request, at Ilya's word ("don't submit step 1 yet"); its draft commit is `fb44cec`.
+
+## Stage 1 - Count without a worker file
+
+- Changes:
+  - `public/assets/app.js`: `loadPrayers()` is the one place the wheel gets its prayers. `prayerCycle()` holds the count loop, moved from the worker file. `createWorkerCycle()` starts a worker from the text of `prayerCycle`. `createPageCycle()` runs the same loop in the page in slices of 4 ms and answers like a worker. `startCycle()` tries the worker and uses the page when the worker throws, reports an error, or sends nothing for 500 ms.
+  - `public/assets/prayer-cycle-worker.js`: deleted.
+  - `public/index.php`: relative addresses for the stylesheet and the script.
+  - Storage: none.
+- Verification:
+  - Passed: `node --check public/assets/app.js`.
+  - Passed: the stand-alone site (`./pw start`) in Chrome, Firefox 1509 and WebKit 26.0 through `playwright-core` 1.58.1 at 375 by 550 px. A tap gives a rising count; a second tap keeps it turning; it rests with a prayer and a count. No page errors.
+  - Passed: the same page inside `<iframe sandbox="allow-scripts" srcdoc>` with styles and script inlined, as v3 does, in the same three engines. The worker started and sent messages in all three.
+  - Passed: the in-page count, in the same frame, with `Worker` made to throw and with `Worker` made silent, in the three engines.
+  - Not checked: how smooth the spin looks while the in-page count runs. No one watched it. The count per second in the page is close to the worker's.
+  - Pending: Ilya's iPhone and his own Firefox (checklist 1c).
+- Notes:
+  - A finding that changed the code. The first version started the worker from a `blob:` address. WebKit refused that inside the sandboxed frame (worker made, no messages), and the in-page count took over as planned. The worker now starts from a `data:` address, which works in all three engines in the frame. Key Risk 1 was real; both the fix and the fallback are in.
+  - The test script lives outside the repo; it is not part of this change.
+
+*— Claude · 2027-01-01 UTC · Model: claude-fable-5-2*

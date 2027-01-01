@@ -15,7 +15,7 @@ $catalogJson = json_encode(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prayer Wheel</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <main class="page-shell">
@@ -101,6 +101,6 @@ $catalogJson = json_encode(
 
   </main>
   <script id="prayer-catalog" type="application/json"><?= $catalogJson ?></script>
-  <script src="/assets/app.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
