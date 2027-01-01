@@ -2,7 +2,7 @@
 
 Debug mode: disabled
 
-Status: Step 2 written 2026-12-31; awaiting approval. Step 1 approved 2026-12-31 (Option A), commit `d12d118`.
+Status: Step 2 written 2026-12-31; approved 2026-12-31 ("approved step 2"). Step 1 approved 2026-12-31 (Option A), commit `d12d118`.
 
 Storage changes: none.
 
