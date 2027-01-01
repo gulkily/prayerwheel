@@ -2,7 +2,7 @@
 
 Debug mode: disabled
 
-Status: Step 3 written 2026-12-31; awaiting approval. Step 2 approved 2026-12-31, commit `c040369`.
+Status: Step 3 written 2026-12-31; approved 2026-12-31 ("approved step 3"). Step 2 approved 2026-12-31, commit `c040369`.
 
 Storage changes: none.
 
