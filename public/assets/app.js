@@ -17,6 +17,7 @@
   const statusInterval = 250;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let cycleWorker;
+  let cycleWatch;
   let stopTimer;
   let wheelAnimation;
   let spinAnimation;
@@ -36,6 +37,96 @@
     active: 'The wheel is carrying your prayers through memory.',
     complete: 'The wheel is at rest. May its intention travel with you.',
     retry: 'The cycle paused before completion. You may turn the wheel again.',
+  };
+
+  // The one place the wheel gets its prayers. Today they come with the page.
+  const loadPrayers = () => catalog;
+
+  // The count. It runs as written in a worker, or in the page when no worker starts.
+  // It uses nothing from outside itself, because a worker gets only its text.
+  const prayerCycle = (scope, sliceMs) => {
+    const sliceSize = 200000;
+    const chunkSize = 20000;
+    let stopRequested = false;
+
+    const runCycle = (prayers) => {
+      let completed = 0;
+      let prayer = prayers[0];
+
+      const runSlice = () => {
+        if (stopRequested) {
+          scope.postMessage({ type: 'complete', completed, prayer });
+          return;
+        }
+
+        const sliceStart = Date.now();
+        for (let done = 0; done < sliceSize; done += chunkSize) {
+          for (let i = 0; i < chunkSize; i += 1) {
+            prayer = prayers[completed % prayers.length];
+            completed += 1;
+          }
+
+          if (sliceMs && Date.now() - sliceStart >= sliceMs) {
+            break;
+          }
+        }
+
+        scope.postMessage({ type: 'progress', completed });
+        setTimeout(runSlice, 0);
+      };
+
+      runSlice();
+    };
+
+    scope.addEventListener('message', ({ data }) => {
+      try {
+        if (data.type === 'stop') {
+          stopRequested = true;
+          return;
+        }
+
+        if (data.type !== 'start') {
+          return;
+        }
+
+        const { prayers } = data;
+        if (!Array.isArray(prayers) || prayers.length === 0) {
+          throw new Error('A non-empty prayer catalog is required.');
+        }
+
+        stopRequested = false;
+        runCycle(prayers);
+      } catch (error) {
+        scope.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Prayer cycle failed.' });
+      }
+    });
+  };
+
+  // A worker started from the text of prayerCycle, so no second file is needed.
+  const createWorkerCycle = () =>
+    new Worker(`data:text/javascript,${encodeURIComponent(`(${prayerCycle})(self)`)}`);
+
+  // The same count in the page, in slices of a few milliseconds. It answers like a worker.
+  const createPageCycle = () => {
+    const toPage = [];
+    const toCycle = [];
+    let alive = true;
+    prayerCycle(
+      {
+        postMessage: (data) => alive && toPage.forEach((listener) => listener({ data })),
+        addEventListener: (type, listener) => type === 'message' && toCycle.push(listener),
+      },
+      4,
+    );
+    const send = (data) => setTimeout(() => toCycle.forEach((listener) => listener({ data })), 0);
+    return {
+      addEventListener: (type, listener) => type === 'message' && toPage.push(listener),
+      postMessage: send,
+      terminate: () => {
+        alive = false;
+        send({ type: 'stop' });
+      },
+    };
   };
 
   const setWheelState = (state) => {
@@ -166,6 +257,8 @@
   const finishCycle = () => {
     clearTimeout(stopTimer);
     stopTimer = undefined;
+    clearTimeout(cycleWatch);
+    cycleWatch = undefined;
     cycleWorker?.terminate();
     cycleWorker = undefined;
   };
@@ -204,22 +297,41 @@
     status.textContent = message;
   };
 
-  const startPrayerCycle = (prayers) => {
-    if (prayers.length === 0) {
-      showRetry('The cycle could not begin. Please turn the wheel again.');
-      return;
-    }
-
-    setWheelState('active');
+  // Starts the count in a worker. If none starts, the same count runs in the page.
+  const startCycle = (prayers, inPage) => {
+    let cycle;
+    let started = false;
     try {
-      cycleWorker = new Worker('/assets/prayer-cycle-worker.js');
+      cycle = inPage ? createPageCycle() : createWorkerCycle();
     } catch {
-      showRetry('The cycle could not begin. Please turn the wheel again.');
+      if (!inPage) {
+        startCycle(prayers, true);
+      }
       return;
     }
 
-    cycleWorker.addEventListener('message', ({ data }) => {
+    const useThePage = () => {
+      if (inPage || started || cycleWorker !== cycle) {
+        return false;
+      }
+
+      clearTimeout(cycleWatch);
+      cycle.terminate();
+      cycleWorker = undefined;
+      startCycle(prayers, true);
+      return true;
+    };
+
+    cycleWorker = cycle;
+    cycleWatch = inPage ? undefined : setTimeout(useThePage, 500);
+
+    cycle.addEventListener('message', ({ data }) => {
+      if (cycleWorker !== cycle) {
+        return;
+      }
+
       if (data.type === 'progress') {
+        started = true;
         if (performance.now() - lastStatusAt >= statusInterval) {
           lastStatusAt = performance.now();
           status.textContent = `${data.completed.toLocaleString()} prayers are passing through memory.`;
@@ -239,20 +351,39 @@
       showRetry('The cycle paused before completion. You may turn the wheel again.');
     });
 
-    cycleWorker.addEventListener('error', () => {
-      showRetry('The cycle paused before completion. You may turn the wheel again.');
+    cycle.addEventListener('error', () => {
+      if (cycleWorker === cycle && !useThePage()) {
+        showRetry('The cycle paused before completion. You may turn the wheel again.');
+      }
     });
 
+    cycle.postMessage({ type: 'start', prayers });
+  };
+
+  const startPrayerCycle = (prayers) => {
+    if (prayers.length === 0) {
+      showRetry('The cycle could not begin. Please turn the wheel again.');
+      return;
+    }
+
+    setWheelState('active');
+    startCycle(prayers, false);
+    if (!cycleWorker) {
+      showRetry('The cycle could not begin. Please turn the wheel again.');
+      return;
+    }
+
     startSpinAnimation();
-    cycleWorker.postMessage({ type: 'start', prayers });
     resetStopTimer();
   };
 
+  // Framed pages (a v3 toy) leave the top left corner to the site's buttons; see styles.css.
+  document.documentElement.classList.toggle('in-frame', window.self !== window.top);
   showPrayer(catalog[0]);
   reservePrayerSpace();
   window.addEventListener('resize', reservePrayerSpace);
   setWheelState('ready');
-  spinButton.addEventListener('click', () => (cycleWorker ? extendSpin() : startPrayerCycle(catalog)));
+  spinButton.addEventListener('click', () => (cycleWorker ? extendSpin() : startPrayerCycle(loadPrayers())));
   window.addEventListener('beforeunload', finishCycle);
   window.prayerWheel = { extendSpin, catalog, setWheelState, showPrayer, startPrayerCycle, spinButton };
 })();

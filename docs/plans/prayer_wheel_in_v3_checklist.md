@@ -4,7 +4,7 @@ Coordination record for one outcome: the Prayer Wheel is a toy on a v3 site, and
 
 ## Resume here
 
-Next: item 1 `prayer_wheel_toy` (staged), Step 4, in progress on branch `feat/prayer_wheel_toy` from `main`. Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2026-12-31.
+Next: item 1 `prayer_wheel_toy` (staged), Step 4 built; waiting on Ilya to review and merge the PR from `feat/prayer_wheel_toy`, then 1a, 1b and 1c. Open beside it: the name of the Toys feature (open question 6), which may decide when 1a happens. Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2026-12-31.
 
 ## Reuse inventory
 
@@ -31,11 +31,12 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
   - [x] Step 1 approved (Option A), 2026-12-31
   - [x] Step 2 approved, 2026-12-31
   - [x] Step 3 approved (five stages), 2026-12-31
-  - [ ] Step 4
-  - Status: not built
+  - [x] Step 4 built (five stages), 2027-01-01 UTC. [Summary](./prayer_wheel_toy/prayer_wheel_toy_step4_implementation_summary.md)
+  - Status: built 2027-01-01 · PR [#2](https://github.com/gulkily/prayerwheel/pull/2) · merged: no · deployed: no · checked by Ilya: no · accepted: no
   - [ ] **1a. Install on zenmemes.com** (Ilya, on the server): `./v3 toys add https://github.com/gulkily/prayerwheel`
   - [ ] **1b. Start its thread** (operator, on the Toys page), tag `#toy-prayer-wheel`
-  - [ ] **1c. Check on Ilya's iPhone and in Firefox** (the worker inside the toy frame is checked in headless Chrome only)
+  - [ ] **1c. Check on Ilya's iPhone and in Firefox** (checked here in Chrome, Firefox and WebKit on Linux; that is not Safari on an iPhone)
+  - [ ] **1d. `wheel_webkit_drum`** (follow-up, not planned) — in WebKit the drum sometimes draws as a narrow lit band between dark sides. The code before this cycle does the same. Look at it on the iPhone during 1c.
 - MVP line: items 0–1.
 - [ ] **2. `toy_data`** (staged; in gulkily/v3; estimate 0.50, a first read) — a toy asks the site for public content and gets a read-only answer. Own feature flag. Its Step 1 decides what a toy may ask for and which posts count as prayers. No plans yet.
   - Status: not started
@@ -58,6 +59,7 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
 3. ~~"The pack lives in gulkily/prayerwheel itself" (Option A).~~ Chosen with the Step 1 approval, 2026-12-31. (item 1)
 4. "On the site, a prayer is a public post with the tag #prayer." No assumption. (item 2)
 5. "Add Railspike's guidance to AGENTS.md." Not answered. (item 0)
+6. "The Toys feature keeps its name." Ilya doubts it (2026-12-31: the prayer wheel "is not a toy") and is gathering opinions. A rename would be its own v3 cycle. Whether 1a waits for it is Ilya's call. (items 1, 2)
 
 ## Later, not planned
 

@@ -1,0 +1,6 @@
+# A v3 toy pack. Format: docs/reference/toy_pack.md in https://github.com/gulkily/v3
+# public/toy.html is built from public/index.php and app/prayers.txt: run ./pw build.
+Schema: toy-pack-v1
+
+Toy: prayer-wheel | Prayer Wheel | public/toy.html | public/icon.png | Turn the wheel. Prayers pass through memory.
+License: Prayer Wheel | AGPL-3.0-or-later | LICENSE
