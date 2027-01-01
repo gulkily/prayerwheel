@@ -30,7 +30,8 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
   - [x] Step 1 revised with Ilya's answers (text file stays, paragraph stays, AGPL), 2026-12-31
   - [x] Step 1 approved (Option A), 2026-12-31
   - [x] Step 2 approved, 2026-12-31
-  - [ ] Step 3 · Step 4
+  - [x] Step 3 written (five stages), 2026-12-31; awaiting approval
+  - [ ] Step 4
   - Status: not built
   - [ ] **1a. Install on zenmemes.com** (Ilya, on the server): `./v3 toys add https://github.com/gulkily/prayerwheel`
   - [ ] **1b. Start its thread** (operator, on the Toys page), tag `#toy-prayer-wheel`
