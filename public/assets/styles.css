@@ -349,8 +349,12 @@ body[data-wheel-state="retry"] .wheel-status { color: #ffc6a6; }
   font-size: clamp(1.25rem, 4vw, 1.7rem);
   font-style: italic;
   line-height: 1.45;
+  /* A prayer written on a site can have line breaks and long words. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
+.prayer-source:empty { display: none; }
 .prayer-source { margin: 1rem 0 0; color: #c7d1c3; font-family: Arial, sans-serif; font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 

@@ -3,4 +3,6 @@
 Schema: toy-pack-v1
 
 Toy: prayer-wheel | Prayer Wheel | public/toy.html | public/icon.png | Turn the wheel. Prayers pass through memory.
+# On a site with "Toys read a thread" on, the wheel turns the replies of its content thread.
+Data: prayer-wheel | thread
 License: Prayer Wheel | AGPL-3.0-or-later | LICENSE

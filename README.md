@@ -44,6 +44,16 @@ This repository is also a [v3](https://github.com/gulkily/v3) toy pack (`pack.tx
 
 The wheel then shows on the site's Toys page and works offline. Inside a site's frame the wheel sits lower on narrow screens, because the site's buttons cover the top left corner.
 
+### Prayers from the site
+
+On a v3 site the wheel can turn what people write there. Each reply in one thread is one prayer.
+
+1. An operator turns on "Toys read a thread" on the Feature Flags page (`FORUM_TOY_DATA_ENABLED`).
+2. On the Toys page, an operator uses "Start its content thread" in the Prayer Wheel's row. A reply `#toy-data-prayer-wheel` in a thread that exists does the same.
+3. People reply in that thread. The wheel reads the replies when it opens.
+
+The wheel gets text only, with no names. A retracted or hidden reply is no longer turned. With the flag off, no thread, or no replies, the wheel turns the prayers of `app/prayers.txt`.
+
 ## Licence
 
 GNU Affero General Public License, version 3 or later. See `LICENSE`.
