@@ -6,7 +6,7 @@ Debug mode: disabled (no project marker)
 
 Effort study: not enrolled in this repository. The epic checklist gave 0.15 as a first read.
 
-Status: built and verified on `feat/prayer-wheel-site-prayers`; PR open; next: the maintainer's word on merge. Planning commit `8454a3f`; completion commit: pending (a record can't hold its own hash).
+Status: built and verified on `feat/prayer-wheel-site-prayers`; PR [#3](https://github.com/gulkily/prayerwheel/pull/3) open; next: the maintainer's word on merge. Planning commit `8454a3f`; completion commit `dba66dd`.
 
 Storage changes: none. The wheel stores nothing. The prayers are replies in a thread on the site.
 
