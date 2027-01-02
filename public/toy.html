@@ -47,7 +47,7 @@
             </g>
           </symbol>
         </svg>
-        <button id="spin-button" class="prayer-wheel" type="button" aria-describedby="wheel-status">
+        <button id="spin-button" class="prayer-wheel" type="button">
           <span class="sr-only">Spin the wheel</span>
           <span class="wheel-lift" aria-hidden="true">
             <span class="wheel-body">
@@ -108,16 +108,9 @@
           </span>
         </button>
       </div>
-      <p id="wheel-status" class="wheel-status" aria-live="polite"></p>
     </section>
 
-    <p class="about">Click the wheel to spin it. For about five seconds, your browser cycles through a small catalog of prayers over and over, as many times as it can, and then shows how many prayers passed through. Click again while it is spinning to speed it up and keep it going. Everything happens in your device's memory; nothing is saved or recorded.</p>
-
-    <section class="prayer-card" aria-labelledby="prayer-heading">
-      <h2 id="prayer-heading" class="sr-only">Current prayer</h2>
-      <p id="current-prayer" class="prayer-text"></p>
-      <p id="prayer-source" class="prayer-source"></p>
-    </section>
+    <p class="about">Click or tap the prayer wheel to spin it.</p>
 
   </main>
   <script id="prayer-catalog" type="application/json">[{"text":"May every turn of this wheel carry a moment of compassion into the world.","source":"Prayer for the Prayer Wheel"},{"text":"May all beings be happy and free.","source":"Prayer for the Prayer Wheel"}]</script>

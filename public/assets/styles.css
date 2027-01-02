@@ -315,47 +315,9 @@ body[data-wheel-state="active"] .drum-shade::after { opacity: 1; animation: shee
 
 .wheel-chain svg { display: block; width: 1.2em; height: 8.4em; filter: drop-shadow(0 .1em .15em #0008); }
 
-/* ---------- Status and prayer ---------- */
-
-.wheel-status {
-  min-height: 3em;
-  margin: .5rem 0 0;
-  color: #e3bd69;
-  line-height: 1.5;
-  white-space: pre-line;
-  font-variant-numeric: tabular-nums;
-}
-
-body[data-wheel-state="retry"] .wheel-status { color: #ffc6a6; }
-
-/* The completion message wraps on narrow screens; reserve its full height so nothing shifts. */
-@media (max-width: 30rem) { .wheel-status { min-height: 4.5em; } }
-@media (max-width: 23rem) { .wheel-status { min-height: 6em; } }
+/* ---------- Instruction ---------- */
 
 .about { max-width: 34rem; margin: .75rem auto 0; color: #c7d1c3; line-height: 1.6; }
-
-.prayer-card {
-  margin: 1.75rem 0 0;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid #ffffff2e;
-  border-radius: 1rem;
-  background: #112422b0;
-  box-shadow: 0 .7rem 2rem #02080735;
-}
-
-.prayer-text {
-  min-height: calc(1.45em * 3);
-  margin: 0;
-  font-size: clamp(1.25rem, 4vw, 1.7rem);
-  font-style: italic;
-  line-height: 1.45;
-  /* A prayer written on a site can have line breaks and long words. */
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.prayer-source:empty { display: none; }
-.prayer-source { margin: 1rem 0 0; color: #c7d1c3; font-family: Arial, sans-serif; font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 /* ---------- Reduced motion: state shown through glow and text only ---------- */
