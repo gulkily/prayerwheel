@@ -28,7 +28,7 @@ The initial catalog lives in `app/prayers.txt`, with one prayer paragraph per bl
 
 ## What a spin does
 
-Each spin sends the catalog to a browser Web Worker, started from the page's own script. If no worker starts, the same count runs in the page. The count visits one catalog prayer per iteration, allowing prayers to repeat, for about 5 seconds. Clicking the wheel again while it spins restarts the 5-second timer and keeps the wheel turning. When the time ends, the wheel eases to rest and shows a prayer along with the number of prayers that passed through memory. The cycle is volatile: it does not write spin or prayer activity to a database, browser storage, log, or analytics service.
+Each spin sends the catalog to a browser Web Worker, started from the page's own script. If no worker starts, the same count runs in the page. The count visits one catalog prayer per iteration, allowing prayers to repeat, for about 5 seconds. Clicking the wheel again while it spins restarts the 5-second timer and keeps the wheel turning. When the time ends, the wheel eases to rest. The page shows no prayer and no count: its only text is one line that says how to spin the wheel. The cycle is volatile: it does not write spin or prayer activity to a database, browser storage, log, or analytics service.
 
 The initial wording is the original project prayer in `PRAYER.md`. Community-submitted prayers, storage, and moderation are intentionally outside this MVP.
 

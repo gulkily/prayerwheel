@@ -1,9 +1,6 @@
 (() => {
   const catalogElement = document.querySelector('#prayer-catalog');
   const spinButton = document.querySelector('#spin-button');
-  const status = document.querySelector('#wheel-status');
-  const prayer = document.querySelector('#current-prayer');
-  const source = document.querySelector('#prayer-source');
   const catalog = JSON.parse(catalogElement.textContent);
   const panels = document.querySelector('.wheel-panels');
   const chain = document.querySelector('.wheel-chain');
@@ -14,7 +11,6 @@
   const startSpeed = 1.5;
   const speedBoost = 1;
   const maxSpeed = 4;
-  const statusInterval = 250;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let cycleWorker;
   let cycleWatch;
@@ -24,20 +20,11 @@
   let spinSpeed = 0;
   let spinStartedAt = 0;
   let rampStartedAt = 0;
-  let lastStatusAt = 0;
   let chainAngle = 0;
   let chainVelocity = 0;
   let loopRunning = false;
   let lastFrame = 0;
-  let prayerShown = false;
   let swingMax = 38;
-
-  const messages = {
-    ready: '',
-    active: 'The wheel is carrying your prayers through memory.',
-    complete: 'The wheel is at rest. May its intention travel with you.',
-    retry: 'The cycle paused before completion. You may turn the wheel again.',
-  };
 
   // The one place the wheel gets its prayers. On a v3 site that gives a list (window.toyData, the
   // replies of one thread), each reply is a prayer. With no list, or an empty one, the prayers
@@ -139,45 +126,6 @@
 
   const setWheelState = (state) => {
     document.body.dataset.wheelState = state;
-    status.textContent = messages[state];
-  };
-
-  const writePrayer = (entry) => {
-    prayer.textContent = entry.text;
-    source.textContent = entry.source ? `— ${entry.source}` : '';
-  };
-
-  // Reserve the height of the longest prayer so a new prayer never moves the page. A prayer from
-  // a site can be long: the reserved space stops at half the window.
-  const reservePrayerSpace = () => {
-    const probe = prayer.cloneNode(false);
-    probe.removeAttribute('id');
-    probe.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${prayer.clientWidth}px`;
-    prayer.parentNode.append(probe);
-    let tallest = 0;
-    loadPrayers().forEach((entry) => {
-      probe.textContent = entry.text;
-      tallest = Math.max(tallest, probe.offsetHeight);
-    });
-    probe.remove();
-    prayer.style.minHeight = `${Math.min(tallest, Math.round(window.innerHeight / 2))}px`;
-  };
-
-  const showPrayer = (entry) => {
-    const changed = prayer.textContent !== entry.text;
-    if (!prayerShown || !changed || reducedMotion.matches || !prayer.animate) {
-      writePrayer(entry);
-      prayerShown = true;
-      return;
-    }
-
-    const targets = [prayer, source];
-    const fadeOut = targets.map((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }));
-    Promise.all(fadeOut.map((animation) => animation.finished)).then(() => {
-      writePrayer(entry);
-      targets.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }));
-      fadeOut.forEach((animation) => animation.cancel());
-    }, () => writePrayer(entry));
   };
 
   // Swing outward as far as 38 degrees, but never past the edge of the screen.
@@ -299,11 +247,10 @@
     resetStopTimer();
   };
 
-  const showRetry = (message) => {
+  const showRetry = () => {
     finishCycle();
     stopSpinAnimation();
     setWheelState('retry');
-    status.textContent = message;
   };
 
   // Starts the count in a worker. If none starts, the same count runs in the page.
@@ -341,28 +288,22 @@
 
       if (data.type === 'progress') {
         started = true;
-        if (performance.now() - lastStatusAt >= statusInterval) {
-          lastStatusAt = performance.now();
-          status.textContent = `${data.completed.toLocaleString()} prayers are passing through memory.`;
-        }
         return;
       }
 
       if (data.type === 'complete') {
-        showPrayer(data.prayer);
         finishCycle();
         setWheelState('complete');
-        status.textContent = `${data.completed.toLocaleString()} prayers passed through memory.\n${messages.complete}`;
         stopSpinAnimation();
         return;
       }
 
-      showRetry('The cycle paused before completion. You may turn the wheel again.');
+      showRetry();
     });
 
     cycle.addEventListener('error', () => {
       if (cycleWorker === cycle && !useThePage()) {
-        showRetry('The cycle paused before completion. You may turn the wheel again.');
+        showRetry();
       }
     });
 
@@ -371,14 +312,14 @@
 
   const startPrayerCycle = (prayers) => {
     if (prayers.length === 0) {
-      showRetry('The cycle could not begin. Please turn the wheel again.');
+      showRetry();
       return;
     }
 
     setWheelState('active');
     startCycle(prayers, false);
     if (!cycleWorker) {
-      showRetry('The cycle could not begin. Please turn the wheel again.');
+      showRetry();
       return;
     }
 
@@ -388,11 +329,8 @@
 
   // Framed pages (a v3 toy) leave the top left corner to the site's buttons; see styles.css.
   document.documentElement.classList.toggle('in-frame', window.self !== window.top);
-  showPrayer(loadPrayers()[0]);
-  reservePrayerSpace();
-  window.addEventListener('resize', reservePrayerSpace);
   setWheelState('ready');
   spinButton.addEventListener('click', () => (cycleWorker ? extendSpin() : startPrayerCycle(loadPrayers())));
   window.addEventListener('beforeunload', finishCycle);
-  window.prayerWheel = { extendSpin, catalog, setWheelState, showPrayer, startPrayerCycle, spinButton };
+  window.prayerWheel = { extendSpin, catalog, setWheelState, startPrayerCycle, spinButton };
 })();
