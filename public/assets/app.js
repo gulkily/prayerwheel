@@ -39,8 +39,13 @@
     retry: 'The cycle paused before completion. You may turn the wheel again.',
   };
 
-  // The one place the wheel gets its prayers. Today they come with the page.
-  const loadPrayers = () => catalog;
+  // The one place the wheel gets its prayers. On a v3 site that gives a list (window.toyData, the
+  // replies of one thread), each reply is a prayer. With no list, or an empty one, the prayers
+  // that come with the page are used.
+  const sitePrayers = (Array.isArray(window.toyData) ? window.toyData : [])
+    .filter((text) => typeof text === 'string' && text.trim() !== '')
+    .map((text) => ({ text, source: '' }));
+  const loadPrayers = () => (sitePrayers.length > 0 ? sitePrayers : catalog);
 
   // The count. It runs as written in a worker, or in the page when no worker starts.
   // It uses nothing from outside itself, because a worker gets only its text.
@@ -51,7 +56,10 @@
 
     const runCycle = (prayers) => {
       let completed = 0;
-      let prayer = prayers[0];
+      // Each cycle starts at a different prayer. The count runs in even blocks, so without this
+      // the same prayer would be the last one every time.
+      const first = Math.floor(Math.random() * prayers.length);
+      let prayer = prayers[first];
 
       const runSlice = () => {
         if (stopRequested) {
@@ -62,7 +70,7 @@
         const sliceStart = Date.now();
         for (let done = 0; done < sliceSize; done += chunkSize) {
           for (let i = 0; i < chunkSize; i += 1) {
-            prayer = prayers[completed % prayers.length];
+            prayer = prayers[(first + completed) % prayers.length];
             completed += 1;
           }
 
@@ -136,22 +144,23 @@
 
   const writePrayer = (entry) => {
     prayer.textContent = entry.text;
-    source.textContent = `— ${entry.source}`;
+    source.textContent = entry.source ? `— ${entry.source}` : '';
   };
 
-  // Reserve the height of the longest prayer so a new prayer never moves the page.
+  // Reserve the height of the longest prayer so a new prayer never moves the page. A prayer from
+  // a site can be long: the reserved space stops at half the window.
   const reservePrayerSpace = () => {
     const probe = prayer.cloneNode(false);
     probe.removeAttribute('id');
     probe.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${prayer.clientWidth}px`;
     prayer.parentNode.append(probe);
     let tallest = 0;
-    catalog.forEach((entry) => {
+    loadPrayers().forEach((entry) => {
       probe.textContent = entry.text;
       tallest = Math.max(tallest, probe.offsetHeight);
     });
     probe.remove();
-    prayer.style.minHeight = `${tallest}px`;
+    prayer.style.minHeight = `${Math.min(tallest, Math.round(window.innerHeight / 2))}px`;
   };
 
   const showPrayer = (entry) => {
@@ -379,7 +388,7 @@
 
   // Framed pages (a v3 toy) leave the top left corner to the site's buttons; see styles.css.
   document.documentElement.classList.toggle('in-frame', window.self !== window.top);
-  showPrayer(catalog[0]);
+  showPrayer(loadPrayers()[0]);
   reservePrayerSpace();
   window.addEventListener('resize', reservePrayerSpace);
   setWheelState('ready');
