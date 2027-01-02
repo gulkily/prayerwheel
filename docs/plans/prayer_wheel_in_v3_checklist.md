@@ -4,7 +4,7 @@ Coordination record for one outcome: the Prayer Wheel is a toy on a v3 site, and
 
 ## Resume here
 
-Next: item 2 `toy_data` is built and waits for merge: [gulkily/v3 PR #814](https://github.com/gulkily/v3/pull/814) ([Step 4 summary](https://github.com/gulkily/v3/blob/feat/toy-data/docs/plans/toy_data/toy_data_step4_implementation_summary.md)). After the merge and a deploy: turn on "Toys read a thread" (`FORUM_TOY_DATA_ENABLED`), then item 3. Item 1 is merged and installed; still open under it: 1b (start its thread), 1c (Ilya's iPhone and Firefox check) and 1d. Open beside it: the name of the Toys feature (open question 6), and gulkily/v3 PR #810 (plainer Toys page rows). Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2027-01-01.
+Next: item 3 `prayer_wheel_site_prayers` (one-shot), waiting for a go. Item 2 `toy_data` is merged: [gulkily/v3 PR #814](https://github.com/gulkily/v3/pull/814) ([Step 4 summary](https://github.com/gulkily/v3/blob/feat/toy-data/docs/plans/toy_data/toy_data_step4_implementation_summary.md)). After the merge and a deploy: turn on "Toys read a thread" (`FORUM_TOY_DATA_ENABLED`), then item 3. Item 1 is merged and installed; still open under it: 1b (start its thread), 1c (Ilya's iPhone and Firefox check) and 1d. Open beside it: the name of the Toys feature (open question 6), and gulkily/v3 PR #810 (plainer Toys page rows). Also waiting: the yes/no on Railspike's `AGENTS.md` guidance. Last session: 2027-01-01.
 
 ## Reuse inventory
 
@@ -38,7 +38,7 @@ Read at gulkily/prayerwheel `05c9b5c` and gulkily/v3 `bca482a`. Each item re-che
   - [ ] **1c. Check on Ilya's iPhone and in Firefox** (checked here in Chrome, Firefox and WebKit on Linux; that is not Safari on an iPhone)
   - [ ] **1d. `wheel_webkit_drum`** (follow-up, not planned) — in WebKit the drum sometimes draws as a narrow lit band between dark sides. The code before this cycle does the same. Look at it on the iPhone during 1c.
 - MVP line: items 0–1.
-- [ ] **2. `toy_data`** (staged; in gulkily/v3; estimate 0.50) — a toy whose pack has `Data: <toy> | thread` is given the replies of one thread an operator chooses (`#toy-data-<name>`), as `window.toyData`. Flag `FORUM_TOY_DATA_ENABLED`, off by default. Steps 1–3 approved 2027-01-01; built, [PR #814](https://github.com/gulkily/v3/pull/814) awaiting merge. [Plans](https://github.com/gulkily/v3/tree/main/docs/plans/toy_data)
+- [x] **2. `toy_data`** (staged; in gulkily/v3; estimate 0.50) — a toy whose pack has `Data: <toy> | thread` is given the replies of one thread an operator chooses (`#toy-data-<name>`), as `window.toyData`. Flag `FORUM_TOY_DATA_ENABLED`, off by default. Steps 1–3 approved 2027-01-01; [PR #814](https://github.com/gulkily/v3/pull/814) merged 2027-01-01. [Plans](https://github.com/gulkily/v3/tree/main/docs/plans/toy_data)
   - [x] Step 1 written, 2027-01-01 (Option B recommended: a toy reads the replies of one thread the operator chooses); awaiting approval. Estimate now 0.45.
   - Status: not built
 - [ ] **3. `prayer_wheel_site_prayers`** (one-shot; estimate 0.15) — the wheel asks the site for prayers and uses the text file when there is no answer. Needs item 2 deployed.
